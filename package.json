@@ -1,0 +1,20 @@
+{
+  "name": "lootlab",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "concurrently -n api,worker,web -c blue,magenta,green \"pnpm --filter @lootlab/api dev\" \"pnpm --filter @lootlab/api worker\" \"pnpm --filter @lootlab/web dev\"",
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "db:seed": "pnpm --filter @lootlab/api db:seed",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:full": "docker compose --profile full up -d --build",
+    "docker:seed": "docker compose --profile seed run --rm seed",
+    "lint": "pnpm -r run lint --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}

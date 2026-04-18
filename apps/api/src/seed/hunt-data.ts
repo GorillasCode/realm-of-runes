@@ -1,0 +1,148 @@
+import { ItemRarity } from "@lootlab/shared";
+
+export const huntSeedDocs = [
+  {
+    name: "Orc Camp",
+    slug: "orc-camp",
+    difficulty: 2,
+    recommendedLevel: 10,
+    monsters: ["Orc", "Orc Spearman", "Orc Warrior", "Orc Shaman"],
+    xpRange: { min: 3200, max: 5200 },
+    goldRange: { min: 400, max: 900 },
+    riskModifier: 0.35,
+    lootTable: [
+      {
+        itemId: "gold-coin-stack",
+        name: "Heavy Coin Pouch",
+        weight: 40,
+        rarity: ItemRarity.Common,
+      },
+      {
+        itemId: "orc-leather",
+        name: "Orc Leather",
+        weight: 25,
+        rarity: ItemRarity.Common,
+      },
+      {
+        itemId: "broken-shield",
+        name: "Broken Shield",
+        weight: 15,
+        rarity: ItemRarity.Uncommon,
+      },
+      {
+        itemId: "orcish-gear",
+        name: "Orcish Gear",
+        weight: 12,
+        rarity: ItemRarity.Uncommon,
+      },
+      {
+        itemId: "war-horn",
+        name: "Cracked War Horn",
+        weight: 5,
+        rarity: ItemRarity.Rare,
+      },
+      {
+        itemId: "shaman-staff-fragment",
+        name: "Shaman Staff Fragment",
+        weight: 3,
+        rarity: ItemRarity.Rare,
+      },
+    ],
+  },
+  {
+    name: "Dragon Lair",
+    slug: "dragon-lair",
+    difficulty: 6,
+    recommendedLevel: 45,
+    monsters: ["Dragon Hatchling", "Dragon Lord", "Fire Elemental"],
+    xpRange: { min: 12000, max: 22000 },
+    goldRange: { min: 1800, max: 4500 },
+    riskModifier: 0.85,
+    lootTable: [
+      {
+        itemId: "dragon-hide",
+        name: "Dragon Hide Scrap",
+        weight: 28,
+        rarity: ItemRarity.Uncommon,
+      },
+      {
+        itemId: "molten-scale",
+        name: "Molten Scale",
+        weight: 22,
+        rarity: ItemRarity.Uncommon,
+      },
+      {
+        itemId: "ember-dust",
+        name: "Ember Dust",
+        weight: 18,
+        rarity: ItemRarity.Rare,
+      },
+      {
+        itemId: "wyrm-tooth",
+        name: "Wyrm Tooth",
+        weight: 12,
+        rarity: ItemRarity.Rare,
+      },
+      {
+        itemId: "heart-of-flame",
+        name: "Heart of Flame",
+        weight: 4,
+        rarity: ItemRarity.Epic,
+      },
+      {
+        itemId: "dragon-gold-hoard",
+        name: "Scorched Gold Reliquary",
+        weight: 16,
+        rarity: ItemRarity.Rare,
+      },
+    ],
+  },
+  {
+    name: "Demon Cave",
+    slug: "demon-cave",
+    difficulty: 9,
+    recommendedLevel: 80,
+    monsters: ["Demon", "Hellfire Fiend", "Dread Minion"],
+    xpRange: { min: 28000, max: 52000 },
+    goldRange: { min: 5000, max: 12000 },
+    riskModifier: 1.25,
+    lootTable: [
+      {
+        itemId: "infernal-ash",
+        name: "Infernal Ash",
+        weight: 30,
+        rarity: ItemRarity.Uncommon,
+      },
+      {
+        itemId: "demon-horn",
+        name: "Demon Horn",
+        weight: 18,
+        rarity: ItemRarity.Rare,
+      },
+      {
+        itemId: "hellstone",
+        name: "Hellstone Shard",
+        weight: 14,
+        rarity: ItemRarity.Rare,
+      },
+      {
+        itemId: "soul-ember",
+        name: "Soul Ember",
+        weight: 8,
+        rarity: ItemRarity.Epic,
+      },
+      {
+        itemId: "abyssal-sigil",
+        name: "Abyssal Sigil",
+        weight: 3,
+        rarity: ItemRarity.Epic,
+      },
+      {
+        itemId: "cursed-relic",
+        name: "Cursed Relic",
+        weight: 2,
+        rarity: ItemRarity.Epic,
+      },
+    ],
+  },
+];

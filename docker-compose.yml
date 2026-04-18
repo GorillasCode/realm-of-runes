@@ -1,0 +1,124 @@
+# Default: MongoDB + Redis only (for local `pnpm dev`).
+# Full stack: docker compose --profile full up --build
+#
+# After first `full` up, seed the DB:
+#   docker compose --profile seed run --rm seed
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - lootlab_mongo:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 8
+      start_period: 10s
+    networks:
+      - lootlab
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 8
+    networks:
+      - lootlab
+
+  api:
+    profiles: ["full"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    image: lootlab-api:latest
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/lootlab
+      REDIS_URL: redis://redis:6379
+      PORT: "3001"
+      NODE_ENV: production
+      TIME_SCALE: "60"
+      DEMO_PLAYER_NAME: Aldric the Bold
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "node -e \"require('http').get('http://127.0.0.1:'+(process.env.PORT||3001)+'/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))\"",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    networks:
+      - lootlab
+
+  worker:
+    profiles: ["full"]
+    image: lootlab-api:latest
+    restart: unless-stopped
+    command: ["node", "apps/api/dist/worker.js"]
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/lootlab
+      REDIS_URL: redis://redis:6379
+      NODE_ENV: production
+      TIME_SCALE: "60"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - lootlab
+
+  web:
+    profiles: ["full"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+    image: lootlab-web:latest
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - lootlab
+
+  seed:
+    profiles: ["seed"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    image: lootlab-api:latest
+    entrypoint: ["node", "apps/api/dist/seed/run-seed.js"]
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/lootlab
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - lootlab
+
+networks:
+  lootlab:
+    driver: bridge
+
+volumes:
+  lootlab_mongo:
